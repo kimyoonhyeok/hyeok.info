@@ -2,6 +2,9 @@
 const nextConfig = {
     reactStrictMode: true,
     trailingSlash: true,
+    images: {
+        unoptimized: true,
+    },
     async redirects() {
         return [
             // Specific File Redirects (Must come BEFORE wildcards)

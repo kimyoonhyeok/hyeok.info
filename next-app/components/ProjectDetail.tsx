@@ -115,7 +115,7 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
                     onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
                     spaceBetween={0}
                     slidesPerView={1}
-                    loop={true}
+                    loop={project.images.length > 1}
                     breakpoints={{
                         // Mobile & Tablet: Standard Slide Speed
                         0: { speed: 300 },
@@ -127,7 +127,12 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
                     {project.images.map((img: string, idx: number) => {
                         const isVideo = img.toLowerCase().endsWith('.mp4') || img.toLowerCase().endsWith('.webm');
                         const src = `/project_images/${slug}/${img}`;
-                        const isNearby = Math.abs(activeIndex - idx) <= 1; // Prioritize current and adjacent
+                        const total = project.images.length;
+                        const dist = Math.min(
+                            Math.abs(activeIndex - idx),
+                            total - Math.abs(activeIndex - idx)
+                        );
+                        const isNearby = dist <= 1; // Prioritize current and adjacent (including loop wrap)
 
                         return (
                             <SwiperSlide key={idx}>
@@ -169,6 +174,7 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
                                              alt={`${project.title} - ${idx + 1}`}
                                              fill
                                              priority={idx === 0}
+                                             loading={idx === 0 ? undefined : (isNearby ? 'eager' : 'lazy')}
                                              sizes="(max-width: 768px) 100vw, 100vw"
                                              quality={95}
                                              style={{ objectFit: 'contain' }}
