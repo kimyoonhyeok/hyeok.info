@@ -7,8 +7,25 @@ export interface Project {
   thumbnail: string;
   description: string;
   images: string[];
+  muteAll?: boolean;
 }
 export const projects: Project[] = [
+  {
+    slug: "p5js",
+    title: "p5js",
+    scope: "Interactive Design",
+    category: "Non-Commercial",
+    completion: "Dec. 2026",
+    thumbnail: "01.mp4",
+    muteAll: true,
+    description: "This project is a p5.js study on programming and interaction mechanics. The sketch maps mouse clicks onto a poster grid, layering typography, polygon vector paths, and fingerprint patterns.\n\nExecution runs on a 1030×1456 canvas at 60 fps across a 7 px grid (147×208 cells). A mouse click constructs a Fingerprint object holding coordinates, rotation angle, scale factor (0.5–1.0), HSB 5-color palette, and phase state (expansion, hold, contraction). A 16-segment J-curve spine axis with phase offset calculates ridge distance fields within an ellipse mask. A shuffle bag rotates three pattern formats—ridge loop, pressure cluster, and center-void whorl—through noise maps.\n\nRendering uses a 45-tile sprite strip (5 colors × digits 1–9), a 256-entry sine lookup table, iteration from the array end to index 0, and frame comparison (curState / prevState) to paint cells with state differences while re-rendering typography and vector shapes across rows 0–6 and rows 191–207. Inputs include click (mark generation), arrow keys (hue and saturation shift), R or Space (reset), and S (PNG export).\n\nhttps://editor.p5js.org/hyeok.info/sketches/qBCYp1tv7",
+    images: [
+      "01.mp4",
+      "02.mp4",
+      "03.png",
+      "04.mp4"
+    ]
+  },
   {
     slug: "Layer",
     title: "Gomsisun «겹겹»",

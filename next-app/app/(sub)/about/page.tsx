@@ -48,6 +48,7 @@ export default function AboutPage() {
                 </div>
                 <div>
                     <span className={styles.sectionTitle}>Exhibition</span>
+                    <div className={styles.infoListItem}><span className={styles.yearLabel}>2026,</span><span><a href="https://indef.kr/" target="_blank" rel="noopener noreferrer" className={styles.textLink}>≪INDEF: Incheon International Design Fair≫</a>, Poster Exhibition (Divergent Consequences With Single Image), Incheon Culture &amp; Arts Center, Incheon</span></div>
                     <div className={styles.infoListItem}><span className={styles.yearLabel}>2026,</span><span>≪LOOPING IN THE BOX≫, ARTKOREALAB, Seoul</span></div>
                     <div className={styles.infoListItem}><span className={styles.yearLabel}>2025,</span><span>≪INU x ISU Project≫, Illinois State Univ. (ISU), Incheon Nat&apos;l Univ. (INU)</span></div>
                     <div className={styles.infoListItem}><span className={styles.yearLabel}>2022,</span><span>≪Maximalism≫, Anpak Space, Seoul</span></div>

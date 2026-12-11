@@ -33,7 +33,7 @@ interface ProjectDetailProps {
 
 export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
     const [activeIndex, setActiveIndex] = useState(0);
-    const [isGlobalMuted, setIsGlobalMuted] = useState<boolean>(false); // Try unmuted by default
+    const [isGlobalMuted, setIsGlobalMuted] = useState<boolean>(Boolean(project.muteAll)); // Try unmuted unless project.muteAll
     const swiperRef = useRef<SwiperType | null>(null);
     const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
@@ -46,7 +46,7 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
                 if (video.paused) {
                     video.currentTime = 0;
                     video.preload = "auto";
-                    video.muted = isGlobalMuted; // Apply the global mute preference
+                    video.muted = project.muteAll ? true : isGlobalMuted; // Apply the global mute preference
                     
                     // The video's muted property is bound to state in JSX.
                     const playPromise = video.play();
@@ -145,7 +145,7 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
                                             autoPlay={idx === activeIndex}
                                             playsInline
                                             controls={false}
-                                            muted={isGlobalMuted}
+                                            muted={project.muteAll ? true : isGlobalMuted}
                                             preload={isNearby ? "auto" : "none"}
                                             style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                                         />
@@ -198,7 +198,7 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
             </div>
             
             {/* Sound Controller for Active Video */}
-            {project.images[activeIndex] && (project.images[activeIndex].toLowerCase().endsWith('.mp4') || project.images[activeIndex].toLowerCase().endsWith('.webm')) && (
+            {!project.muteAll && project.images[activeIndex] && (project.images[activeIndex].toLowerCase().endsWith('.mp4') || project.images[activeIndex].toLowerCase().endsWith('.webm')) && (
                 <div
                     style={{
                         position: 'absolute',
@@ -244,7 +244,21 @@ export default function ProjectDetail({ project, slug }: ProjectDetailProps) {
             </div>
             {/* Right: Description */}
             <div className={styles.infoRight}>
-                {project.description}
+                {project.description.split(/(https?:\/\/[^\s]+)/g).map((part, idx) =>
+                    /^https?:\/\/[^\s]+$/.test(part) ? (
+                        <a
+                            key={idx}
+                            href={part}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.descriptionLink}
+                        >
+                            {part}
+                        </a>
+                    ) : (
+                        part
+                    )
+                )}
             </div>
         </div>
 

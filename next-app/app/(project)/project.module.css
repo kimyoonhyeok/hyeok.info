@@ -295,6 +295,18 @@
     font-size: 20px;
     line-height: 1.6;
     word-break: keep-all;
+    white-space: pre-line;
+}
+
+.descriptionLink {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    word-break: break-all;
+}
+
+.descriptionLink:hover {
+    opacity: 0.4;
 }
 
 /* Tablet (768px - 1399px) */
